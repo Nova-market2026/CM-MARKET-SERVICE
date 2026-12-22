@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisans - CM MARKET SERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HAUT DU SITE -->
+<header>
+  <h1>Nos Artisans</h1>
+  <p>Trouve un artisan près de chez toi</p>
+</header>
+
+<!-- FILTRES EN HAUT -->
+<div class="filtres">
+  <label>Métier</label>
+  <select id="filtre-metier">
+    <option value="">Tous les métiers</option>
+    <option value="plombier">Plombier</option>
+    <option value="electricien">Électricien</option>
+    <option value="coiffeur-coiffeuse">Coiffeur-Coiffeuse</option>
+    <option value="mecanicien">Mécanicien</option>
+    <option value="menuisier">Menuisier</option>
+    <option value="couturier">Couturier</option>
+    <option value="maçon">Maçon</option>
+    <option value="Carreleur">Carreleur</option>
+    <option value="ferrailleur">Ferrailleur</option>
+    <option value="coffreur">Coffreur</option>
+    <option value="vitrier">Vitrier</option>
+    <option value="peintre">Peintre</option>
+    <option value="staffeur">Staffeur</option>
+    <option value="chauffeur">Chauffeur</option>
+    <option value="technicien_gsm">Technicien_gsm</option>
+    <option value="maitenancier_informatique">Maitenancier_Informatique</option>
+    <option value="informatique">Informatique</option>
+    <option value="service_à_haut_valeur">Service_à_Haut_Valeur</option>
+    <option value="autre">Autre</option>
+  </select>
+
+  <label>Quartier</label>
+  <select id="filtre-quartier">
+    <option value="">Tous les villes ou quartiers</option>
+    <option value="ouanho">Ouanho</option>
+    <option value="atchoukpa">Atchoukpa</option>
+    <option value="adjarra">Adjarra</option>
+    <option value="avrankou">Avrankou</option>
+    <option value="porto_novo">Porto-novo</option>
+    <option value="abomey_calavi">Abomey_Calavi</option>
+    <option value="avrankou-ifangni">Avrankou-Ifangni</option>
+    <option value="cotonou-porto_novo">Cotonou -Porto_Novo</option>
+    <option value="allada-abomey_calavi">Allada-Abomey_Calavi</option>
+    <option value="grand_popo-ouidah">Grand_Popo-Ouidah</option>
+    <option value="lokossa">Lokossa</option>
+    <option value="pobè-sakété">Pobè-Sakété</option>
+    <option value="bohicon-abomey">Bohicon-Abomey</option>
+    <option value="dassa_zoumè-savalou">Dassa_zoumè-Savalou</option>
+    <option value="savè">Savè</option>
+    <option value="tchaourou-parakou">Tchaourou-Parakou</option>
+    <option value="nikki-bembéréké">Nikki-Bembéréké</option>
+    <option value="kandi-banikora">Kandi-Banikora</option>
+    <option value="malanville">Malanville</option>
+    <option value="bassila-djougou">Bassila-Djougou</option>
+    <option value="natitingou-tanguiéta">Natitingou-Tanguiéta</option>
+    <option value="autre ">Autre</option>
+  </select>
+
+  <button class="btn-filtre" onclick="chargerArtisans()">Filtrer</button>
+
+
+</div>
+
+<!-- TOUS LES ARTISANS -->
+<div id="liste-artisans">chargement... </div>
+
+<div class="footer">
+  <a href="index.html">⬅ Retour à l'accueil</a> |
+  <a href="publier.html">➕ Devenir artisan</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+  <script>
+    chargerArtisans();
+    </script>
+</body>
+</html>
