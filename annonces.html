@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annonces - CM MARKET SERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HAUT DU SITE -->
+<header>
+  <h1>Annonces</h1>
+  <p>Les annonces près de chez toi</p>
+</header>
+
+<!-- FILTRES -->
+<div class="filtres">
+  <label>Catégorie</label>
+  <select id="filtre-categorie">
+    <option value="">Toutes les catégories</option>
+    <option value="agro_élevage">Agro_Élevage</option>
+    <option value="chambre">Chambre</option>
+    <option value="livre">Livre</option>
+    <option value="velo">Vélo</option>
+    <option value="moto">Moto</option>
+    <option value="telephone">Téléphone</option>
+    <option value="ordinateur">Ordinateur</option>
+    <option value="appareil_électronique">Appareil_Électronique</option>
+    <option value="habillement_classique">Habillement_Classique</option>
+    <option value="pagne">Pagne</option>
+    <option value="beaute">Beauté</option>
+    <option value="article_à_valeur_élevé">Article_à_valeur_élevé</option>
+    <option value="autre">Autre</option>
+  </select>
+
+  <label>Quartier</label>
+  <select id="filtre-quartier">
+    <option value="">Tous les quartiers</option>
+    <option value="ouanho">Ouanho</option>
+    <option value="atchoukpa">Atchoukpa</option>
+    <option value="adjarra">Adjarra</option>
+    <option value="avrankou">Avrankou</option>
+    <option value="porto_novo">Porto-novo</option>
+    <option value="abomey_calavi">Abomey_Calavi</option>
+    <option value="avrankou-ifangni">Avrankou-Ifangni</option>
+    <option value="cotonou-porto_novo">Cotonou -Porto_Novo</option>
+    <option value="allada-abomey_calavi">Allada-Abomey_Calavi</option>
+    <option value="grand_popo-ouidah">Grand_Popo-Ouidah</option>
+    <option value="lokossa">Lokossa</option>
+    <option value="pobè-sakété">Pobè-Sakété</option>
+    <option value="bohicon-abomey">Bohicon-Abomey</option>
+    <option value="dassa_zoumè-savalou">Dassa_zoumè-Savalou</option>
+   <option value="savè">Savè</option>
+   <option value="tchaourou-parakou">Tchaourou-Parakou</option>
+   <option value="nikki-bembéréké">Nikki-Bembéréké</option>
+   <option value="kandi-banikora">Kandi-Banikora</option>
+   <option value="malanville">Malanville</option>
+   <option value="bassila-djougou">Bassila-Djougou</option>
+   <option value="natitingou-tanguiéta">Natitingou-Tanguiéta</option>
+   <option value="autre ">Autre</option>
+
+  </select>
+
+  <label>Prix maximum</label>
+  <select id="filtre-prix">
+    <option value="">Tous les prix</option>
+    <option value="5000">Moins de 5 000 FCFA</option>
+    <option value="15000">Moins de 15 000 FCFA</option>
+    <option value="30000">Moins de 30 000 FCFA</option>
+    <option value="100000">Moins de 100 000 FCFA</option>
+    <option value="100000">Plus de 100 000 FCFA</option>
+  </select>
+
+  <button class="btn-filtre" onclick="filtrerAnnonces()">Filtrer</button>
+</div>
+
+<!-- TOUTES LES ANNONCES -->
+<div id="liste-annonces">chargement... </div>
+
+
+
+<div class="footer">
+  <a href="index.html">⬅ Retour à l'accueil</a> |
+  <a href="publier.html">➕ Publier une annonce</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
