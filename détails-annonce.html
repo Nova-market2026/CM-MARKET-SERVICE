@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Détails Annonce - CM MARKET SERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Détails Annonce</h1>
+  <p>CM MARKET SERVICE</p>
+</header>
+
+<!-- TOUT VA ÊTRE REMPLI PAR SUPABASE -->
+<div id="détails-annonce" style="padding:10px;">
+  <p style="text-align:center;">Chargement de l'annonce...</p>
+</div>
+
+<div class="footer">
+  <a href="index.html">🏠 Accueil</a> | <a href="annonces.html">⬅ Retour aux annonces</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
+<script>
+let annonceActuelle = null;
+
+async function chargerDétailsAnnonce() {
+  // 1. On récupère l'id : détails-annonce.html?id=5
+  let id = new URLSearchParams(window.location.search).get('id');
+  if (!id) {
+    document.getElementById('détails-annonce').innerHTML = "<p>Pas d'annonce choisie.</p>";
+    return;
+  }
+
+  // 2. On va chercher la VRAIE annonce
+  let { data: a, error } = await supabaseClient.from('annonces').select('*').eq('id', id).single();
+  if (error || !a) {
+    document.getElementById('détails-annonce').innerHTML = "<p>Annonce introuvable.</p>";
+    return;
+  }
+  annonceActuelle = a;
+
+  // 3. On prépare les données
+  let photo = a.photo ? a.photo : "https://via.placeholder.com/400x250";
+  let tel = a.telephone_vendeur || a.telephone || "";
+  let telPropre = tel.replace(/[^0-9]/g, '');
+  let lienWa = "https://wa.me/229" + telPropre;
+  let datePub = a.created_at ? new Date(a.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : "";
+  let statut = a.statut || "disponible";
+  let statutTexte = statut === "vendu" ? "🔴 Vendu" : "🟢 Disponible";
+
+  // 4. On vérifie si c'est MOI qui ai publié, pour afficher le bouton "Vendu"
+  let { data: sessionData } = await supabaseClient.auth.getSession();
+  let monId = sessionData.session?.user?.id;
+  let cestMoi = monId && monId === a.user_id;
+
+  // 5. On affiche
+  document.getElementById('détails-annonce').innerHTML = `
+    <img src="${photo}" class="grande-photo-annonce" style="width:100%; height:250px; object-fit:cover; border-radius:10px;">
+    <h2>${a.titre}</h2>
+    <p class="prix-annonce"><b>${a.prix} FCFA</b></p>
+    <p class="quartier">📍 ${a.quartier || ''} - ${a.ville || ''}</p>
+    <p class="categorie">Catégorie : <b>${a.categorie || ''}</b></p>
+    <p class="statut">${statutTexte}</p>
+
+    <h3>Description</h3>
+    <p class="description">${a.description || 'Pas de description.'}</p>
+
+    <div class="vendeur-box">
+      <h3>Vendeur</h3>
+      <p><b>${a.nom || 'Vendeur'}</b></p>
+      <p>📞 ${tel}</p>
+      <p>Publié le : ${datePub}</p>
+    </div>
+
+    <a href="tel:+229${telPropre}" class="btn-appel" style="display:block; text-align:center; margin-bottom:8px;">📞 Appeler</a>
+    <a href="${lienWa}" class="btn-whatsapp-gros" style="display:block; text-align:center;">💬 WhatsApp</a>
+
+    ${cestMoi ? `<button class="btn-vendu" onclick="marquerVendu()" style="width:100%; margin-top:15px;">✅ Marquer comme vendu</button><p class="petit-texte" style="text-align:center;">Ce bouton est seulement pour toi, car c'est toi qui as publié.</p>` : ''}
+  `;
+}
+
+async function marquerVendu() {
+  if (!annonceActuelle) return;
+  if (!confirm("Tu veux vraiment marquer cette annonce comme vendue ?")) return;
+  let { error } = await supabaseClient.from('annonces').update({ statut: 'vendu' }).eq('id', annonceActuelle.id);
+  if (error) { alert("Erreur : " + error.message); }
+  else { alert("Annonce marquée comme vendue !"); location.reload(); }
+}
+
+chargerDétailsAnnonce();
+</script>
+
+</body>
+</html>
