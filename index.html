@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CM MARKET SERVICE</title>
+<link rel="stylesheet" href="style.css">
+  <!-- PWA - POUR INSTALLER COMME APPLICATION -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00b140">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CM MARKET SERVICE">
+</head>
+<body>
+
+<!-- HAUT DU SITE -->
+<header style="text-align:center; background:white; padding:15px;">
+  <img src="icon.png" alt="CM MARKET SERVICE" style="width:180px; max-width:80%;">
+  <p style="color:#00b140; font-weight:bold; margin:5px;">FRAÎCHEUR • QUALITÉ • CONFIANCE</p>
+  <p>Trouve un artisan ou une annonce près de chez toi</p>
+</header>
+
+
+ <!-- RECHERCHE GLOBALE : ANNONCES + ARTISANS -->
+<input type="text" id="recherche-mot" placeholder="Couturier, Plombier, Ordinateur...">
+<input type="text" id="recherche-quartier" placeholder="Ouanho, Porto_novo, Cotonou...">
+<button class="btn" onclick="rechercherGlobal()" style="background:#00b140; display:block; width:100%;">Rechercher</button>
+
+<!-- RÉSULTATS ANNONCES -->
+<h3>📢 Annonces trouvées</h3>
+<div id="resultats-annonces">
+  <p style="text-align:center;">Tape une annonce et un école,une ville ou un quartier puis Rechercher</p>
+</div>
+
+<!-- RÉSULTATS ARTISANS -->
+<h3>🔧 Artisans trouvés</h3>
+<div id="resultats-artisans">
+  <p style="text-align:center;">Tape un artisan et une ville ou quartier puis Rechercher</p>
+</div>
+
+<a href="artisans.html" class="btn" style="background:#00b140; display:block; text-align:center; margin-top:10px;">🔧 Trouver les artisans</a>
+<a href="annonces.html" class="btn" style="background:#0000ff; display:block; text-align:center; margin-top:10px;">📢 Voir les annonces</a>
+
+
+<!-- 2 GROS BOUTONS -->
+
+<!-- 3 ARTISANS LES PLUS RÉCENTS -->
+  <h2 style="text-align:center; margin-top:20px;">🛍️ Dernières Annonces</h2>
+<div id="liste-annonces">
+  <p style="text-align:center;">Chargement des annonces...</p>
+</div>
+
+<h2 style="text-align:center; margin-top:20px;">🔨 Nos Artisans</h2>
+<div id="liste-artisans">
+  <p style="text-align:center;">Chargement des artisans...</p>
+</div>
+
+<div>
+ <p style="text-align:center;margin-top:30px;">
+    <a href="conditions.html" class="btn" style="display:inline-block;padding:12px 25px;background:#0000ff;color:#fff;border-radius:10px;text-decoration:none;">✓ conditions d'utilisation</a>
+ </p>
+ <p style="text-align:center;margin-top:30px;">
+    <a href="confidentialite.html" class="btn" style="display:inline-block;padding:12px 25px;background:#ff00ff;color:#fff;border-radius:10px;text-decoration:none;">© politique de confidentialité</a>
+   </p>
+  <p style="text-align:center;margin-top:30px;">
+    <a href="apropos.html" class="btn" style="display:inline-block;padding:12px 25px;background:#000;color:#fff;border-radius:10px;text-decoration:none;">°°° À propos de nous</a>
+   
+  
+  </p>
+</div>
+  
+<!-- BAS DE PAGE -->
+<div class="footer">
+  <p style="text-align:center;margin-top:30px;">
+    <a href="compte.html" class="btn" style="display:inline-block;padding:12px 25px;background:#00b140;color:#fff;border-radius:10px;text-decoration:none;">👤➕ se connecter/cree un compte</a>
+  </p>
+  <p style="text-align:center;margin-top:30px;">
+    <a href="mon-compte.html" class="btn" style="display:inline-block;padding:12px 25px;background:#ffff00;color:#fff;border-radius:10px;text-decoration:none;">👤 Mon Compte</a>
+  </p>
+  <p style="text-align:center;margin-top:30px;">
+    <a href="publier.html" class="btn" style="display:inline-block;padding:12px 25px;background:#ff0000;color:#fff;border-radius:10px;text-decoration:none;">➕ Publier</a>
+  </p>
+</div>
+  
+    <a href="https://wa.me/2290167847568" target="_blank" style="display:block;background:#25D366;color:white;text-decoration:none;padding:11px;border-radius:10px;font-weight:bold;margin-bottom:8px">📱 WhatsApp CM MARKET SERVICE : +229 01 67 84 75 68</a>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
