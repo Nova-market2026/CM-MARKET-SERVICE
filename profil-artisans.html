@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Artisans - CM MARKET SERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Profil Artisans</h1>
+  <p>CM MARKET SERVICE</p>
+</header>
+
+<!-- GRANDE PHOTO + INFOS - MAINTENANT  -->
+<div class="profil-box" id="profil-artisans">
+  <p style="text-align:center;">Chargement du profil...</p>
+</div>
+
+<!-- LISTE DES AVIS -->
+<h3>⭐ Avis des clients</h3>
+<div id="liste-avis">
+  <p style="text-align:center;">Chargement des avis...</p>
+</div>
+
+<div class="avis-box">
+  <h3>Laisser un avis</h3>
+  <label>Ton nom :</label>
+  <input type="text" id="nom-avis" placeholder="Ton nom" style="display:block; width:100%; margin-bottom:10px;">
+  <label>Note :</label>
+  <select id="note-avis" style="display:block; width:100%; margin-bottom:10px;">
+    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+    <option value="4">⭐⭐⭐⭐ - Très bien</option>
+    <option value="3">⭐⭐⭐ - Moyen</option>
+    <option value="2">⭐⭐ - Pas bon</option>
+    <option value="1">⭐ - Mauvais</option>
+  </select>
+  <label>Ton commentaire :</label>
+  <input type="text" id="commentaire-avis" placeholder="Il a bien travaillé ?" style="display:block; width:100%; margin-bottom:10px;">
+  <button class="btn" onclick="envoyerAvis()">Envoyer mon avis</button>
+  <p id="message-avis" style="text-align:center;"></p>
+</div>
+
+<div class="footer">
+  <a href="index.html">🏠 Accueil</a> | <a href="artisans.html">⬅ Retour aux artisans</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+// --- CHARGER LE VRAI ARTISAN ---
+async function chargerProfilArtisans() {
+  let id = new URLSearchParams(window.location.search).get('id');
+  if (!id) { document.getElementById('profil-artisans').innerHTML = "<p>Pas d'artisan choisi. Retourne à l'accueil.</p>"; return; }
+
+  let { data: ar, error } = await supabaseClient.from('artisans').select('*').eq('id', id).maybeSingle();
+  if (error || !ar) { document.getElementById('profil-artisans').innerHTML = "<p>Artisan introuvable.</p>"; return; }
+
+  let photo = ar.photo ? ar.photo : "https://via.placeholder.com/150";
+  let nom = ar.nom_complet || ar.nom || "Artisans";
+  let tel = ar.telephone_whatsapp || ar.telephone || "";
+  let telPropre = tel.replace(/[^0-9]/g, '');
+  let lienWa = "https://wa.me/229" + telPropre;
+  let prix = ar.prix_de_base || ar.prix || 0;
+
+  document.getElementById('profil-artisans').innerHTML = `
+    <img src="${photo}" class="grande-photo" style="width:150px; height:150px; object-fit:cover; border-radius:50%;">
+    <h2>${nom}</h2>
+    <p class="metier">${ar.metier || ''}</p>
+    <p class="quartier">📍 ${ar.quartier || ''} - ${ar.ville || ''}</p>
+    <p class="prix">Prix de base : <b>${prix} FCFA</b></p>
+    <p class="dispo">${ar.disponible ? '🟢 Disponible aujourd\'hui' : '🔴 Non disponible'}</p>
+    <h3>Description</h3>
+    <p class="description">${ar.description || 'Pas de description.'}</p>
+    <a href="${lienWa}" class="btn-whatsapp-gros" style="display:block; text-align:center;">💬 Appeler sur WhatsApp</a>
+    <a href="tel:+229${telPropre}" class="btn-appel" style="display:block; text-align:center; margin-top:8px;">📞 Appeler</a>
+  `;
+
+  // On charge les avis APRES avoir affiché l'artisan
+  chargerAvisArtisan();
+}
+chargerProfilArtisans();
+
+// --- AFFICHER LES VRAIS AVIS ---
+async function chargerAvisArtisan() {
+  let zone = document.getElementById('liste-avis');
+  let artisanId = new URLSearchParams(window.location.search).get('id');
+  if (!artisanId) return;
+
+  let { data: avis, error } = await supabaseClient.from('avis_artisans').select('*').eq('artisan_id', parseInt(artisanId)).order('created_at', { ascending: false });
+  if (error) { zone.innerHTML = "<p>Erreur avis : " + error.message + "</p>"; return; }
+
+  if (avis && avis.length > 0) {
+    let total = 0;
+    avis.forEach(a => total += a.note || 5);
+    let moyenne = (total / avis.length).toFixed(1);
+    zone.innerHTML = `<p style="text-align:center;"><b>Moyenne : ${moyenne} / 5 ⭐ (${avis.length} avis)</b></p>`;
+    avis.forEach(a => {
+      let etoiles = "⭐".repeat(a.note || 5);
+      zone.innerHTML += `<div class="avis-box"><p><b>${a.nom_client || 'Client'}</b> - ${etoiles}</p><p>${a.commentaire || ''}</p></div>`;
+    });
+  } else {
+    zone.innerHTML = "<p style='text-align:center;'>Pas encore d'avis. Sois le premier !</p>";
+  }
+}
+
+// --- ENVOYER LE VRAI AVIS DANS SUPABASE - ---
+async function envoyerAvis() {
+  let artisanId = new URLSearchParams(window.location.search).get('id');
+  let nom = document.getElementById('nom-avis').value;
+  let note = document.getElementById('note-avis').value;
+  let commentaire = document.getElementById('commentaire-avis').value;
+  let msg = document.getElementById('message-avis');
+
+  if (!nom || !commentaire) { msg.style.color = "red"; msg.innerText = "Remplis ton nom et ton commentaire"; return; }
+
+  let { error } = await supabaseClient.from('avis_artisans').insert([{
+    artisan_id: parseInt(artisanId),
+    nom_client: nom,
+    note: parseInt(note),
+    commentaire: commentaire
+  }]);
+
+  if (error) { msg.style.color = "red"; msg.innerText = "Erreur : " + error.message; }
+  else { msg.style.color = "green"; msg.innerText = "✅ Merci pour ton avis !"; setTimeout(() => { window.location.reload(); }, 800); }
+}
+</script>
+</body>
+</html>
