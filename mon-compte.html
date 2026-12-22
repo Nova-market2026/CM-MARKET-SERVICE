@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Compte - CM MARKET SERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Mon Compte</h1>
+  <p>CM MARKET SERVICE</p>
+</header>
+
+<!-- MA PHOTO, MON NOM, MON TÉLÉPHONE -->
+<div class="profil-box">
+  <img src="https://via.placeholder.com/120" id="ma-photo" class="grande-photo" style="width:120px; height:120px; object-fit:cover; border-radius:50%;">
+  <h2 id="mon-nom">Chargement...</h2>
+  <p id="mon-telephone">📞 ...</p>
+  <p id="mon-ecole">📍 ...</p>
+  <p id="mon-role">...</p>
+  <button class="btn" onclick="afficherFormModif()" style="background:#333;">✏️ Modifier mon profil</button>
+  <a href="publier.html" class="btn">➕ Publier</a>
+</div>
+
+<!-- FORMULAIRE POUR MODIFIER - CACHÉ AU DÉBUT -->
+<div id="form-modif" class="avis-box" style="display:none;">
+  <h3>Modifier mon profil</h3>
+  <label>Nom :</label>
+  <input type="text" id="modif-nom">
+  <label>Téléphone :</label>
+  <input type="text" id="modif-tel">
+  <label>École / Quartier :</label>
+  <input type="text" id="modif-ecole">
+  <label>Nouvelle photo de profil :</label>
+  <input type="file" id="modif-photo" accept="image/*">
+  <button class="btn" onclick="enregistrerModif()">💾 Enregistrer les modifications</button>
+  <p id="message-modif" style="text-align:center;"></p>
+</div>
+
+<!-- MON PROFIL ARTISAN SI JE SUIS ARTISAN -->
+<div id="mon-profil-artisans" class="avis-box" style="display:none;">
+  <h3>Mon profil artisans 🔧</h3>
+  <div id="artisan-info">
+    <p><b>Métier :</b> <span id="mon-metier">-</span></p>
+    <p><b>Quartier :</b> <span id="mon-quartier-artisan">-</span></p>
+    <p><b>Prix de base :</b> <span id="mon-prix">-</span> FCFA</p>
+    <p><b>Note :</b> <span id="ma-note-moyenne">Chargement...</span></p>
+  </div>
+  <a href="#" id="lien-mon-profil-artisans" class="lien-profil">Voir mon profil public</a>
+</div>
+
+<!-- MES ANNONCES QUE J'AI PUBLIÉES -->
+<h3>Mes annonces 📢</h3>
+<div id="mes-annonces">
+  <p style="text-align:center;">Chargement de tes annonces...</p>
+</div>
+
+<!-- MES PROFILS ARTISAN QUE J'AI PUBLIÉS -->
+<h3>Mes profils artisan 🔧</h3>
+<div id="mes-artisans">
+  <p style="text-align:center;">Chargement...</p>
+</div>
+
+<!-- BOUTON SE DÉCONNECTER -->
+<button class="btn-deconnexion" onclick="deconnecter()">🚪 Se déconnecter</button>
+
+<div class="footer">
+  <a href="index.html">🏠 Accueil</a> | <a href="artisans.html">🔧 Artisans</a> | <a href="annonces.html">📢 Annonces</a>
+</div>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+  chargerMonCompte();
+</script>  
+</body>
+</html>
