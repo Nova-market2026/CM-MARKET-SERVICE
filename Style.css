@@ -1,0 +1,203 @@
+/* ===== PAGE 1 :ACCUILLE =====*/
+.search-box { background: white; padding: 15px; border-radius: 12px; margin-top: 15px; }
+.search-box input { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+.search-box button { width: 100%; padding: 12px; background: #FF8C00; color: white; border: none; border-radius: 8px; font-weight: bold; }
+.buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.btn, .btn2 { text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; color: white; font-weight: bold; }
+.btn { background: #008751; }
+.btn2 { background: #007BFF; }
+.carte { background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; }
+.carte a { color: #008751; font-weight: bold; }
+.footer { text-align: center; margin-top: 20px; padding: 15px; }
+.footer a { color: #333; text-decoration: none; font-weight: bold; }
+/* ===== PAGE 2 : ARTISANS ===== */
+.filtres { background: white; padding: 15px; border-radius: 12px; margin-top: 15px; }
+.filtres label { font-weight: bold; font-size: 14px; display: block; margin-top: 10px; }
+.filtres select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-top: 5px; box-sizing: border-box; }
+.btn-filtre { width: 100%; padding: 13px; background: #008751; color: white; border: none; border-radius: 8px; font-weight: bold; margin-top: 15px; }
+
+.carte-artisan { background: white; padding: 12px; border-radius: 12px; margin-top: 12px; display: flex; gap: 12px; }
+.photo-artisan { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+.info-artisan p { margin: 4px 0; font-size: 14px; }
+.btn-whatsapp { display: inline-block; background: #25D366; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px; margin-top: 6px; }
+.lien-profil { display: block; margin-top: 8px; color: #008751; font-weight: bold; font-size: 13px; }
+/* ===== PAGE 3 : PROFIL ARTISANS ===== */
+.profil-box { background: white; padding: 20px; border-radius: 14px; margin-top: 15px; text-align: center; }
+.grande-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
+.profil-box h2 { margin: 10px 0 5px 0; }
+.metier { color: #008751; font-weight: bold; font-size: 18px; margin: 0; }
+.quartier { color: #555; margin: 5px 0; }
+.prix { font-size: 16px; }
+.etoiles { font-size: 16px; }
+.dispo { color: #008751; font-weight: bold; }
+.description { text-align: left; color: #333; line-height: 1.5; }
+
+.btn-whatsapp-gros { display: block; background: #25D366; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 15px; }
+.btn-appel { display: block; background: #007BFF; color: white; padding: 13px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+
+.avis-box { background: white; padding: 15px; border-radius: 14px; margin-top: 15px; }
+.un-avis { border-bottom: 1px solid #eee; padding: 10px 0; }
+.un-avis:last-child { border-bottom: none; }
+.un-avis p { margin: 5px 0; color: #333; }
+.un-avis small { color: #888; }
+/* ===== PAGE 4 : ANNONCES ===== */
+.carte-annonce { background: white; border-radius: 14px; margin-top: 15px; overflow: hidden; }
+.photo-annonce { width: 100%; height: 180px; object-fit: cover; display: block; }
+.info-annonce { padding: 15px; }
+.info-annonce b { font-size: 16px; }
+.prix-annonce { color: #008751; font-weight: bold; font-size: 18px; margin: 5px 0; }
+.info-annonce p { margin: 4px 0; color: #555; font-size: 14px; }
+.btn-voir { display: block; text-align: center; background: #008751; color: white; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+/* ===== PAGE 5 : DÉTAILS ANNONCE ===== */
+.detail-box { background: white; padding: 15px; border-radius: 14px; margin-top: 15px; }
+.grande-photo-annonce { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; display: block; }
+.detail-box h2 { margin: 12px 0 5px 0; }
+.detail-box h3 { margin-top: 20px; color: #008751; }
+.categorie { color: #555; }
+.statut { color: #008751; font-weight: bold; }
+.vendeur-box { background: #f5f5f5; padding: 15px; border-radius: 12px; margin-top: 15px; }
+.vendeur-box p { margin: 4px 0; }
+.btn-vendu { width: 100%; padding: 13px; background: #FF8C00; color: white; border: none; border-radius: 10px; font-weight: bold; margin-top: 15px; }
+.petit-texte { text-align: center; font-size: 12px; color: #888; margin-top: 8px; }
+/* ===== PAGE 6 : PUBLIER ===== */
+.choix-publier { display: flex; gap: 10px; margin-top: 15px; }
+.btn-choix { flex: 1; padding: 14px; border: 1px solid #008751; background: white; color: #008751; border-radius: 10px; font-weight: bold; }
+.btn-choix.actif { background: #008751; color: white; }
+/* ===== PAGE 7 : CRÉER UN COMPTE / SE CONNECTER ===== */
+
+.choix-publier { 
+  display: flex; 
+  gap: 10px; 
+  margin-top: 15px; 
+}
+
+.btn-choix { 
+  flex: 1; 
+  padding: 14px; 
+  border: 1px solid #008751; 
+  background: white; 
+  color: #008751; 
+  border-radius: 10px; 
+  font-weight: bold; 
+  font-size: 15px; 
+}
+
+.btn-choix.actif { 
+  background: #008751; 
+  color: white; 
+}
+
+.form-container { 
+  background: white; 
+  padding: 20px; 
+  border-radius: 14px; 
+  margin-top: 15px; 
+}
+
+.form-container h3 { 
+  text-align: center; 
+  color: #008751; 
+  margin-top: 0; 
+}
+
+.form-container p { 
+  text-align: center; 
+  color: #666; 
+  font-size: 14px; 
+}
+
+.form-container label { 
+  display: block; 
+  font-weight: bold; 
+  margin-top: 15px; 
+  margin-bottom: 5px; 
+  font-size: 14px; 
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea { 
+  width: 100%; 
+  padding: 13px; 
+  border: 1px solid #ddd; 
+  border-radius: 10px; 
+  font-size: 15px; 
+  box-sizing: border-box; 
+  background: #fafafa; 
+}
+
+.form-container input:focus,
+.form-container select:focus { 
+  border-color: #008751; 
+  outline: none; 
+  background: white; 
+}
+
+.btn-publier { 
+  width: 100%; 
+  padding: 15px; 
+  background: #008751; 
+  color: white; 
+  border: none; 
+  border-radius: 10px; 
+  font-weight: bold; 
+  font-size: 16px; 
+  margin-top: 20px; 
+}
+
+.lien-compte { 
+  text-align: center; 
+  margin-top: 15px; 
+  font-size: 14px; 
+}
+
+.lien-compte a { 
+  color: #007BFF; 
+  font-weight: bold; 
+  text-decoration: none; 
+}
+/* ===== PAGE 8 : MON COMPTE ===== */
+.btn-deconnexion { 
+  width: 100%; 
+  padding: 15px; 
+  background: #ff3b30; 
+  color: white; 
+  border: none; 
+  border-radius: 10px; 
+  font-weight: bold; 
+  font-size: 16px; 
+  margin-top: 15px; 
+}
+#mon-nom { margin: 10px 0 5px 0; }
+#mon-telephone, #mon-ecole, #mon-role { margin: 4px 0; color: #555; }
+#mon-role { background: #e8f5ee; color: #008751; display: inline-block; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+
+/*===== PAGE 9 : conditions d'utilisation ===== */
+
+  .cond-container{max-width:800px;margin:20px auto;padding:20px;background:#fff;border-radius:15px;line-height:1.7}
+  .cond-container h2{color:#ff6600;margin-top:25px}
+  .cond-container h3{margin-top:18px}
+  .cond-container ul{padding-left:20px}
+  .cond-date{background:#fff3e6;padding:10px;border-radius:10px;text-align:center}
+  .alerte{background:#ffe8e8;border:1px solid #ff9999;padding:12px;border-radius:10px;margin:15px 0}
+  .conseil{background:#e8ffe8;border:1px solid #66cc66;padding:12px;border-radius:10px;margin:15px 0}
+
+/*===== PAGE :10 politique de confidentialité===== */
+
+  .-confcontainer{max-width:800px;margin:20px auto;padding:20px;background:#fff;border-radius:15px;line-height:1.7}
+  .conf-container h2{color:#ff6600;margin-top:25px}
+  .conf-container h3{margin-top:18px}
+  .conf-container ul{padding-left:20px}
+  .conf-date{background:#fff3e6;padding:10px;border-radius:10px;text-align:center}
+
+/* === PAGE :11 À propos de CM MARKET SERVICE=====*/
+  .apropos-container{max-width:800px;margin:20px auto;padding:20px;background:#fff;border-radius:15px;line-height:1.8}
+  .apropos-container h2{color:#ff6600;margin-top:30px}
+  .hero-apropos{background:#fff3e6;padding:20px;border-radius:15px;text-align:center}
+  .hero-apropos h1{color:#ff6600;margin:0}
+  .valeur-box{background:#f8f8f8;padding:15px;border-radius:12px;margin:12px 0;border-left:5px solid #ff6600}
+  .etape{ display:flex; gap:12px; align-items:flex-start; margin:12px 0; background:#f8f8f8; padding:12px; border-radius:12px}
+  .etape-num{background:#ff6600;color:#fff;width:35px;height:35px;min-width:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px}
+  .chiffre-box{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center;margin:20px 0}
+  .chiffre{background:#ff6600;color:#fff;padding:15px;border-radius:12px;flex:1;min-width:120px}
+  .chiffre b{font-size:22px;display:block}
