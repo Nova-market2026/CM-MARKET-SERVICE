@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compte - CM MARKET SERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Compte</h1>
+  <p>CM MARKET SERVICE</p>
+</header>
+
+<!-- 2 CHOIX EN HAUT -->
+<div class="choix-publier">
+  <button class="btn-choix actif" onclick="voirForm('inscription')">Créer un compte</button>
+  <button class="btn-choix" onclick="voirForm('connexion')">Se connecter</button>
+</div>
+
+<!-- FORMULAIRE 1 : CRÉER UN COMPTE -->
+<div id="form-inscription" class="form-container">
+  <h3>Créer un compte</h3>
+  <p>C'est gratuit, en 30 secondes.</p>
+
+  <label>Ton nom</label>
+  <input type="text" id="nom-inscription" placeholder="Ex: Elisée Agossou ">
+
+  <label>Ton téléphone</label>
+  <input type="tel" id="tel-inscription" placeholder="Ex: 0196000000">
+
+  <label>Ton école / quartier</label>
+  <input type="text" id="ecole-inscription" placeholder="Ex: Ouanho">
+
+  <label>Ton mot de passe</label>
+  <input type="password" id="mdp-inscription" placeholder="Choisis un mot de passe">
+
+  <label>Je suis :</label>
+  <select id="role-inscription">
+    <option value="client">Client - Je cherche un artisan / une annonce</option>
+    <option value="artisan">Artisan - Je propose mon travail</option>
+    <option value="commerçant">commerçant - je veux publier une annonce</option>
+  </select>
+
+  <button class="btn-publier" onclick="inscrire()">Créer mon compte</button>
+  <p id="message-inscription" style="text-align:center; color:green;"></p>
+</div>
+
+<!-- FORMULAIRE 2 : SE CONNECTER -->
+<div id="form-connexion" class="form-container" style="display:none;">
+  <h3>Se connecter</h3>
+  <p>Bon retour parmi nous !</p>
+
+  <label>Ton téléphone</label>
+  <input type="tel" id="tel-connexion" placeholder="Ex: 0196000000">
+
+  <label>Ton mot de passe</label>
+  <input type="password" id="mdp-connexion" placeholder="Ton mot de passe">
+
+  <button class="btn-publier" onclick="connecter()">Se connecter</button>
+  <p id="message-connexion" style="text-align:center; color:red;"></p>
+
+  <div class="lien-compte">
+    <a href="#" onclick="voirForm('inscription')">Pas encore de compte ? Crée-en un</a>
+  </div>
+</div>
+
+<div class="footer">
+  <a href="index.html">🏠 Accueil</a>
+</div>
+
+  <a href="https://wa.me/2290167847568" target="_blank" style="display:block;background:#25D366;color:white;text-decoration:none;padding:11px;border-radius:10px;font-weight:bold;margin-bottom:8px">📱 WhatsApp CM MARKET SERVICE : +229 01 67 84 75 68</a>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
