@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nova-market2026.github.io/CM-MARKET-SERVICE/sitemap.xml
