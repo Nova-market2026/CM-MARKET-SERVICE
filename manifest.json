@@ -1,8 +1,10 @@
 {
   "name": "CM MARKET SERVICE",
   "short_name": "CM MARKET",
-  "description": "Fraîcheur • Qualité • Confiance - Annonces et artisans près de chez toi au Bénin",
-  "start_url": "index.html",
+  "description": "Annonces et artisans près de chez toi au Bénin",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#00b140",
