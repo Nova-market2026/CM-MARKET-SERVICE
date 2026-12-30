@@ -201,3 +201,10 @@
   .chiffre-box{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center;margin:20px 0}
   .chiffre{background:#ff6600;color:#fff;padding:15px;border-radius:12px;flex:1;min-width:120px}
   .chiffre b{font-size:22px;display:block}
+   @media (max-width: 768px) {
+  header img, .icon img, img.icon, .icon-img {
+    width: 120px !important;
+    max-width: 120px !important;
+    height: auto !important;
+  }
+}
