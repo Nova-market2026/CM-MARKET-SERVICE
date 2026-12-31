@@ -50,7 +50,7 @@ async function chargerDétailsAnnonce() {
   let telPropre = tel.replace(/[^0-9]/g, '');
   let lienWa = "https://wa.me/229" + telPropre;
   let datePub = a.created_at ? new Date(a.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : "";
-  let statut = a.statut || "disponible";
+  let statut = a.statut || "disponible" || "vendu";
   let statutTexte = statut === "vendu" ? "🔴 Vendu" : "🟢 Disponible";
 
   // 4. On vérifie si c'est MOI qui ai publié, pour afficher le bouton "Vendu"
